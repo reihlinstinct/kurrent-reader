@@ -8,12 +8,11 @@ permissions:
 jobs:
   pytest:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     strategy:
       matrix:
-        # kraken>=5.2 has no cp314 release yet, so 3.14 cannot install here
-        # (same situation as the informational 3.15 leg); 3.14 joins the
-        # informational signal instead of the gate.
-        python-version: ["3.11", "3.12", "3.13"]
+        # Kraken 7.2 permits Python 3.14; keep it in the required matrix.
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -24,7 +23,7 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/pip
-          key: pip-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
+          key: pip-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('pyproject.toml') }}
       - name: Install hash-locked dependencies
         # Locks under requirements/ (#63, docs/DEPENDENCY-LOCKS.md). CPU-only
         # torch and torchvision come from the PyTorch CPU index (full CUDA

@@ -71,7 +71,7 @@ docker build -t kurrent-reader .
 docker run --rm -v "$PWD/data:/data" kurrent-reader run /data/page.jpg /data/out
 ```
 
-Local (Python 3.11 to 3.13; kraken has no Python 3.14 release yet, #39):
+Local (Python 3.11 to 3.14; Kraken 7.2 or newer):
 
 ```bash
 pip install --require-hashes -r requirements/build.txt
