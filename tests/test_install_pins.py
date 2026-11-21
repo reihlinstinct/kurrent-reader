@@ -441,7 +441,7 @@ def test_pyproject_specs_are_the_unlocked_ones():
         "opencv-python-headless>=4.8",
         "scikit-image>=0.22",
         "transformers>=4.45,<5",
-        "kraken>=5.2",
+        "kraken>=7.2",
         "safetensors~=0.7",
         "click>=8.1,<8.3",
     ]
