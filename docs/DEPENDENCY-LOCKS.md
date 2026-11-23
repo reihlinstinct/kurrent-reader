@@ -146,3 +146,18 @@ only `.github/workflows/` paths. The workflow change deletes the file in the
 same commit, and drops the matching `unhashed-pip-install` entries from
 `.github/scorecard-baseline.json`, which the offline Scorecard guard would
 otherwise report as stale.
+
+## CI download cache
+
+The tests, informational next-Python job and release test job cache pip downloads,
+not an installed environment or application output. Their exact identity includes
+all `requirements/*.txt` locks and setup-python's OS, architecture, Linux distro
+and Python version. A release-version-only change in `pyproject.toml` does not
+change this download identity. A lock change does.
+
+The pinned setup-python action can restore an older download cache within the
+same platform/Python boundary. Installation still runs on every hit and miss,
+using the existing `--require-hashes` lock commands. A cache miss can still need
+the package index; a cache is an optimization, not an offline guarantee or test
+result. No source checkout, scans, models, credentials or generated outputs belong
+in this cache.
