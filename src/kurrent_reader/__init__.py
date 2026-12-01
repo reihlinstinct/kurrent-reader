@@ -8,7 +8,7 @@ variants are read so the two outputs can be compared line by line.
 
 import sys as _sys
 
-__version__ = "0.6.0"
+__version__ = "0.6.1"
 
 MIN_PYTHON = (3, 11)
 
